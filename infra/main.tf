@@ -79,3 +79,24 @@ resource "azurerm_key_vault" "main" {
   soft_delete_retention_days = 7
   purge_protection_enabled = false
 }
+
+# Managed Identity for the ASP.NET Core API
+resource "azurerm_user_assigned_identity" "api" {
+  name = "id-${var.project_prefix}-api"
+  location = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+}
+
+# Grant own account permission to create/manage secrets in Key Vault
+resource "azurerm_role_assignment" "kv_secrets_officer_me" {
+  scope = azurerm_key_vault.main.id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id = data.azurerm_client_config.current.object_id
+}
+
+# Grant the API's Managed Identity read-only access to secrets (least privilege)
+resource "azurerm_role_assignment" "kv_secrets_user_api" {
+  scope = azurerm_key_vault.main.id
+  role_definition_name = "Key Vault Secrets User"
+  principal_id = azurerm_user_assigned_identity.api.principal_id
+}
