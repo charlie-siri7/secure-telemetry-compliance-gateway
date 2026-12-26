@@ -14,3 +14,9 @@ variable "project_prefix" {
     type = string
     default = "tlgw-dev"
 }
+
+variable "sql_admin_password" {
+  description = "Administrator password for Azure SQL Server"
+  type = string
+  sensitive = true
+}
