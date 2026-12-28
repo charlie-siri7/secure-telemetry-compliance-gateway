@@ -1,0 +1,10 @@
+git clone https://github.com/charlie-siri7/secure-telemetry-compliance-gateway.git
+cd secure-telemetry-compliance-gateway/infra
+export TF_VAR_subscription_id=$(az account show --query id -o tsv)
+terraform init
+terraform state list
+
+git fetch origin
+git branch -a
+git checkout <branch-name>
+git switch <branch-name>
