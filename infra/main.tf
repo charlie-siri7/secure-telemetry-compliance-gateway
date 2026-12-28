@@ -130,7 +130,7 @@ resource "azurerm_mssql_firewall_rule" "allow_azure_services" {
 
 resource "azurerm_service_plan" "api" {
   name                = "asp-tlgw-dev-01"
-  location            = azurerm_resource_group.main.location
+  location            = "centralus"
   resource_group_name = azurerm_resource_group.main.name
   os_type             = "Linux"
   sku_name            = "F1"
@@ -138,7 +138,7 @@ resource "azurerm_service_plan" "api" {
 
 resource "azurerm_linux_web_app" "api" {
   name                = "app-tlgw-dev-cs26"
-  location            = azurerm_resource_group.main.location
+  location            = "centralus"
   resource_group_name = azurerm_resource_group.main.name
   service_plan_id     = azurerm_service_plan.api.id
   https_only          = true
