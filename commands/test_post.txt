@@ -1,0 +1,17 @@
+$headers = @{
+    Authorization = "Bearer $jwt"
+    "X-Tenant-Id" = "11111111-1111-1111-1111-111111111111"
+}
+
+$body = @{
+    deviceId    = "aaaa1111-1111-1111-1111-111111111111"
+    metricName  = "TempC"
+    metricValue = 24.10
+    payloadJson = '{"unit":"C","source":"audit-test"}'
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post `
+  -Uri "https://localhost:7220/api/telemetry" `
+  -Headers $headers `
+  -ContentType "application/json" `
+  -Body $body

@@ -1,0 +1,3 @@
+Invoke-RestMethod -Method Get `
+  -Uri "https://localhost:7220/api/devices" `
+  -Headers $headers
