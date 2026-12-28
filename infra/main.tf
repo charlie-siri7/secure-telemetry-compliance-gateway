@@ -127,3 +127,39 @@ resource "azurerm_mssql_firewall_rule" "allow_azure_services" {
   start_ip_address = "0.0.0.0"
   end_ip_address = "0.0.0.0"
 }
+
+resource "azurerm_service_plan" "api" {
+  name                = "asp-tlgw-dev-01"
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+  os_type             = "Linux"
+  sku_name            = "B1"
+}
+
+resource "azurerm_linux_web_app" "api" {
+  name                = "app-tlgw-dev-cs26"
+  location            = azurerm_resource_group.main.location
+  resource_group_name = azurerm_resource_group.main.name
+  service_plan_id     = azurerm_service_plan.api.id
+  https_only          = true
+
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.api.id]
+  }
+
+  site_config {
+    always_on        = true
+    app_command_line = "./TelemetryGateway.Api"
+  }
+
+  app_settings = {
+    "ASPNETCORE_ENVIRONMENT" = "Production"
+    "AZURE_CLIENT_ID"        = azurerm_user_assigned_identity.api.client_id
+    "KeyVaultUri"            = "https://kv-tlgw-dev-01.vault.azure.net/"
+  }
+}
+
+output "api_url" {
+  value = "https://${azurerm_linux_web_app.api.default_hostname}"
+}
