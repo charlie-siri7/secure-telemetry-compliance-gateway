@@ -133,7 +133,7 @@ resource "azurerm_container_registry" "main" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Basic"
-  admin_enabled       = false
+  admin_enabled       = true
 }
 
 resource "azurerm_role_assignment" "acr_pull_api" {
@@ -159,9 +159,15 @@ resource "azurerm_container_app" "api" {
     identity_ids = [azurerm_user_assigned_identity.api.id]
   }
 
+  secret {
+    name  = "acr-password"
+    value = azurerm_container_registry.main.admin_password
+  }
+
   registry {
-    server   = azurerm_container_registry.main.login_server
-    identity = azurerm_user_assigned_identity.api.id
+    server               = azurerm_container_registry.main.login_server
+    username             = azurerm_container_registry.main.admin_username
+    password_secret_name = "acr-password"
   }
 
   ingress {
@@ -179,7 +185,7 @@ resource "azurerm_container_app" "api" {
 
     container {
       name   = "telemetry-api"
-      image  = "mcr.microsoft.com/k8se/quickstart:latest"
+      image = "${azurerm_container_registry.main.login_server}/telemetry-gateway-api:v1"
       cpu    = 0.25
       memory = "0.5Gi"
 
