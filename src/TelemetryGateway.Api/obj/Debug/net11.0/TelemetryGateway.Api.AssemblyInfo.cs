@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TelemetryGateway.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e66f2bca6c34dd134f3aef71988ff7ccc5b1eb22")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2107529b1f4f65d7a42cee8fa40028f6cc2c6ca9")]
 [assembly: System.Reflection.AssemblyProductAttribute("TelemetryGateway.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TelemetryGateway.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

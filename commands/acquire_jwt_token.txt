@@ -1,0 +1,17 @@
+$entraTenantId   = "4a1e28c6-ee52-4a97-8474-f338d067db5b"
+$apiClientId     = "122967cf-0af3-4993-91f5-7df98bcdec53"
+$simClientId     = "<YOUR_SIMULATOR_CLIENT_ID>"
+$simClientSecret = "<YOUR_SIMULATOR_CLIENT_SECRET>"
+
+$tokenResponse = Invoke-RestMethod -Method Post `
+  -Uri "https://login.microsoftonline.com/$entraTenantId/oauth2/v2.0/token" `
+  -ContentType "application/x-www-form-urlencoded" `
+  -Body @{
+      client_id     = $simClientId
+      client_secret = $simClientSecret
+      scope         = "api://$apiClientId/.default"
+      grant_type    = "client_credentials"
+  }
+
+$jwt = $tokenResponse.access_token
+"Token acquired! Length: $($jwt.Length)"
