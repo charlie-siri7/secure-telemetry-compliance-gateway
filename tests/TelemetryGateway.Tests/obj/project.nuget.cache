@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "uKOXe7t8VRc=",
+  "dgSpecHash": "DfsqLue4ah0=",
   "success": true,
   "projectFilePath": "C:\\Users\\charl\\Desktop\\secure-telemetry-compliance-gateway\\tests\\TelemetryGateway.Tests\\TelemetryGateway.Tests.csproj",
   "expectedPackageFiles": [
@@ -20,7 +20,7 @@
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.aspnetcore.testhost\\11.0.1\\microsoft.aspnetcore.testhost.11.0.1.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.aspnetcore.webutilities\\11.0.0\\microsoft.aspnetcore.webutilities.11.0.0.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\10.0.9\\microsoft.bcl.asyncinterfaces.10.0.9.nupkg.sha512",
-    "C:\\Users\\charl\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.15\\microsoft.bcl.cryptography.10.0.15.nupkg.sha512",
+    "C:\\Users\\charl\\.nuget\\packages\\microsoft.bcl.cryptography\\11.0.1\\microsoft.bcl.cryptography.11.0.1.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.codecoverage\\17.14.1\\microsoft.codecoverage.17.14.1.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.data.sqlclient\\8.0.0\\microsoft.data.sqlclient.8.0.0.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.data.sqlclient.extensions.abstractions\\8.0.0\\microsoft.data.sqlclient.extensions.abstractions.8.0.0.nupkg.sha512",
@@ -90,18 +90,5 @@
     "C:\\Users\\charl\\.nuget\\packages\\xunit.extensibility.execution\\2.9.3\\xunit.extensibility.execution.2.9.3.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\xunit.runner.visualstudio\\3.1.5\\xunit.runner.visualstudio.3.1.5.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
-      "projectPath": "C:\\Users\\charl\\Desktop\\secure-telemetry-compliance-gateway\\tests\\TelemetryGateway.Tests\\TelemetryGateway.Tests.csproj",
-      "warningLevel": 1,
-      "filePath": "C:\\Users\\charl\\Desktop\\secure-telemetry-compliance-gateway\\tests\\TelemetryGateway.Tests\\TelemetryGateway.Tests.csproj",
-      "libraryId": "Microsoft.Bcl.Cryptography",
-      "targetGraphs": [
-        "net11.0"
-      ]
-    }
-  ]
+  "logs": []
 }
