@@ -6,7 +6,7 @@ RUN dotnet restore src/TelemetryGateway.Api/TelemetryGateway.Api.csproj
 
 COPY . .
 WORKDIR /src/src/TelemetryGateway.Api
-RUN dotnet publish TelemetryGateway.Api.csproj -c Release -o /app/publish --no-restore
+RUN dotnet publish TelemetryGateway.Api.csproj -c Release -o /app/publish
 
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
