@@ -4,11 +4,13 @@ using Microsoft.Data.SqlClient;
 using TelemetryGateway.Api.Data;
 using TelemetryGateway.Api.Models;
 using TelemetryGateway.Api.Services;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace TelemetryGateway.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[EnableRateLimiting("telemetry-fixed")]
 public class TelemetryController(ITenantSqlConnectionFactory dbFactory) : ControllerBase {
     [HttpGet]
     [Authorize(Roles = "Tenant.Admin,Data.Viewer")]

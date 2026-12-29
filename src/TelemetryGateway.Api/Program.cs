@@ -4,6 +4,8 @@ using Microsoft.Identity.Web;
 using Scalar.AspNetCore;
 using TelemetryGateway.Api.Data;
 using TelemetryGateway.Api.Middleware;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +29,20 @@ builder.Services.AddSingleton<ITenantSqlConnectionFactory, TenantSqlConnectionFa
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddFixedWindowLimiter("telemetry-fixed", opt =>
+    {
+        opt.PermitLimit = 100;
+        opt.Window = TimeSpan.FromMinutes(1);
+        opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+        opt.QueueLimit = 0;
+    });
+});
+
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment()) {
@@ -38,6 +54,8 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseMiddleware<AuditLoggingMiddleware>();
 app.UseAuthorization();
+app.UseRateLimiter();
+app.MapControllers();
 
 app.MapGet("/health", () => Results.Ok(new
     {
@@ -49,3 +67,4 @@ app.MapGet("/health", () => Results.Ok(new
 app.MapControllers();
 
 app.Run();
+public partial class Program { }
