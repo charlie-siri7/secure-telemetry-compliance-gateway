@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "AB6TxeornsQ=",
+  "dgSpecHash": "mWM5Sw+T6Vs=",
   "success": true,
   "projectFilePath": "C:\\Users\\charl\\Desktop\\secure-telemetry-compliance-gateway\\src\\TelemetryGateway.Api\\TelemetryGateway.Api.csproj",
   "expectedPackageFiles": [
@@ -13,7 +13,7 @@
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.aspnetcore.authentication.openidconnect\\10.0.13\\microsoft.aspnetcore.authentication.openidconnect.10.0.13.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.0\\microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\10.0.9\\microsoft.bcl.asyncinterfaces.10.0.9.nupkg.sha512",
-    "C:\\Users\\charl\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.15\\microsoft.bcl.cryptography.10.0.15.nupkg.sha512",
+    "C:\\Users\\charl\\.nuget\\packages\\microsoft.bcl.cryptography\\11.0.1\\microsoft.bcl.cryptography.11.0.1.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.data.sqlclient\\8.0.0\\microsoft.data.sqlclient.8.0.0.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.data.sqlclient.extensions.abstractions\\8.0.0\\microsoft.data.sqlclient.extensions.abstractions.8.0.0.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\microsoft.data.sqlclient.internal.logging\\8.0.0\\microsoft.data.sqlclient.internal.logging.8.0.0.nupkg.sha512",
@@ -44,18 +44,5 @@
     "C:\\Users\\charl\\.nuget\\packages\\system.memory.data\\10.0.9\\system.memory.data.10.0.9.nupkg.sha512",
     "C:\\Users\\charl\\.nuget\\packages\\system.security.cryptography.protecteddata\\10.0.15\\system.security.cryptography.protecteddata.10.0.15.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
-      "projectPath": "C:\\Users\\charl\\Desktop\\secure-telemetry-compliance-gateway\\src\\TelemetryGateway.Api\\TelemetryGateway.Api.csproj",
-      "warningLevel": 1,
-      "filePath": "C:\\Users\\charl\\Desktop\\secure-telemetry-compliance-gateway\\src\\TelemetryGateway.Api\\TelemetryGateway.Api.csproj",
-      "libraryId": "Microsoft.Bcl.Cryptography",
-      "targetGraphs": [
-        "net11.0"
-      ]
-    }
-  ]
+  "logs": []
 }
