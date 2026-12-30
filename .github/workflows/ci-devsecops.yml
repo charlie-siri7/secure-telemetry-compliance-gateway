@@ -53,7 +53,7 @@ jobs:
             -f ${{ env.DOCKERFILE_PATH }} .
 
       - name: Run Trivy container vulnerability scan (Fail on Critical CVEs)
-        uses: aquasecurity/trivy-action@<FULL_40_CHAR_COMMIT_SHA> # e.g. verified release v0.35.0+ SHA
+        uses: aquasecurity/trivy-action@v0.36.0 # e.g. verified release v0.35.0+ SHA
         with:
           image-ref: '${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}'
           format: 'table'
