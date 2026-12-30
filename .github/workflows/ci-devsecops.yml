@@ -1,6 +1,7 @@
 name: CI & DevSecOps Pipeline
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
   pull_request:
@@ -9,7 +10,8 @@ on:
 env:
   SOLUTION_PATH: SecureTelemetryComplianceGateway.slnx
   IMAGE_NAME: telemetry-compliance-gateway-api
-  DOCKERFILE_PATH: src/TelemetryGateway.Api/Dockerfile # Change to ./Dockerfile if it's in the repo root
+  DOCKERFILE_PATH: src/TelemetryGateway.Api/Dockerfile
+  ACR_LOGIN_SERVER: acrtlgwdevcs26.azurecr.io
 
 jobs:
   build-test-scan-push:
@@ -27,11 +29,18 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore ${{ env.SOLUTION_PATH }}
 
-      - name: Static dependency vulnerability check
-        run: dotnet list ${{ env.SOLUTION_PATH }} package --vulnerable --include-transitive
+      - name: Enforce vulnerable NuGet check
+        shell: pwsh
+        run: |
+          $out = dotnet list ${{ env.SOLUTION_PATH }} package --vulnerable --include-transitive 2>&1 | Out-String
+          Write-Output $out
+          if ($out -match 'has a vulnerable package') {
+            Write-Error "Vulnerable NuGet package detected."
+            exit 1
+          }
 
-      - name: Build solution
-        run: dotnet build ${{ env.SOLUTION_PATH }} --configuration Release --no-restore
+      - name: Build solution (treat warnings as errors for SAST)
+        run: dotnet build ${{ env.SOLUTION_PATH }} --configuration Release --no-restore -p:TreatWarningsAsErrors=true
 
       - name: Run xUnit tests
         run: dotnet test ${{ env.SOLUTION_PATH }} --configuration Release --no-build --verbosity normal
@@ -39,14 +48,14 @@ jobs:
       - name: Build Docker image (local for scanning)
         run: |
           docker build \
-            -t ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }} \
-            -t ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:latest \
+            -t ${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }} \
+            -t ${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:latest \
             -f ${{ env.DOCKERFILE_PATH }} .
 
       - name: Run Trivy container vulnerability scan (Fail on Critical CVEs)
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@<FULL_40_CHAR_COMMIT_SHA> # e.g. verified release v0.35.0+ SHA
         with:
-          image-ref: '${{ secrets.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}'
+          image-ref: '${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}'
           format: 'table'
           exit-code: '1'
           ignore-unfixed: true
@@ -56,12 +65,12 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: docker/login-action@v3
         with:
-          registry: ${{ secrets.ACR_LOGIN_SERVER }}
+          registry: ${{ env.ACR_LOGIN_SERVER }}
           username: ${{ secrets.ACR_USERNAME }}
           password: ${{ secrets.ACR_PASSWORD }}
 
       - name: Push verified image to ACR
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: |
-          docker push ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
-          docker push ${{ secrets.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:latest
+          docker push ${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          docker push ${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:latest
