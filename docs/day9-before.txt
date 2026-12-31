@@ -1,0 +1,38 @@
+# Day 9 Before-Index Capture
+# Server: sql-tlgw-dev-cs26.database.windows.net | Database: sqldb-tlgw-dev
+# Auth: Entra ID token (sirichoktanasup.1@osu.edu)
+# RLS: TenantFilter enabled; SESSION_CONTEXT TenantId = 66...
+# Dataset: 75,002 visible rows (75,000 bench-day9 across 3 runs + LogId 7, 8)
+# Index state: IX_TelemetryLogs_Tenant_RecordedAt_Covering NOT YET CREATED
+# Window match: 24,775 rows (RecordedAt >= DATEADD(day, -3, SYSUTCDATETIME()))
+
+MetricName   : Voltage
+ReadingCount : 8258
+MinVal       : 22.2000
+MaxVal       : 34.9000
+AvgVal       : 28.444805
+
+MetricName   : TempC
+ReadingCount : 8258
+MinVal       : 20.0000
+MaxVal       : 32.7000
+AvgVal       : 26.446076
+
+MetricName   : Humidity
+ReadingCount : 8258
+MinVal       : 21.1000
+MaxVal       : 33.8000
+AvgVal       : 27.444587
+
+MetricName   : temperature
+ReadingCount : 1
+MinVal       : 0.0000
+MaxVal       : 0.0000
+AvgVal       : 0.000000
+
+VERBOSE: Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+VERBOSE: Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+VERBOSE: Table '[dbo].[TelemetryLogs]'. Scan count 1, logical reads 1451, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+VERBOSE:
+VERBOSE:  SQL Server Execution Times:
+VERBOSE:    CPU time = 0 ms,  elapsed time = 628 ms.
