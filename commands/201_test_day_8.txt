@@ -1,0 +1,19 @@
+charl@CharlesLaptop25:~$ API_URL="https://ca-tlgw-dev-api.bravestone-b4f2e890.eastus2.azurecontainerapps.io/api/telemetry"
+TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+TENANT_GUID=""
+DEVICE_GUID=""
+
+PAYLOAD="{\"deviceId\":\"${DEVICE_GUID}\",\"metricName\":\"TempC\",\"metricValue\":22.5,\"payloadJson\":\"{\\\"source\\\":\\\"smoke-postmerge\\\"}\",\"recordedAt\":\"${TS}\"}"
+
+BODY=$(curl -sS -w "\n%{http_code}" -X POST "$API_URL" \
+  -H "Authorization: Bearer ${TOKEN}" \
+  -H "X-Tenant-Id: ${TENANT_GUID}" \
+  -H "Content-Type: application/json" \
+  -d "$PAYLOAD")
+
+STATUS=$(echo "$BODY" | tail -n1)
+echo "HTTP Status: $STATUS"
+echo "$BODY" | sed '$d'
+test "$STATUS" -eq 201
+HTTP Status: 201
+{"logId":8}
