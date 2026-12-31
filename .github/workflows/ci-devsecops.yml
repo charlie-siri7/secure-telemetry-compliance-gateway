@@ -84,7 +84,11 @@ jobs:
 
     steps:
       - name: Trigger Azure Container App Revision
-        run: curl --fail -sS -X POST "${{ secrets.AZURE_DEPLOY_WEBHOOK_URL }}"
+        run: |
+          curl --fail -sS -X POST \
+            -H "Content-Length: 0" \
+            --data-binary "" \
+            "${{ secrets.AZURE_DEPLOY_WEBHOOK_URL }}"
 
       - name: Verify live endpoint responds (401 expected without token)
         run: |
