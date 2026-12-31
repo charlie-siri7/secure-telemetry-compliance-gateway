@@ -1,0 +1,52 @@
+# Day 9 After-Index Capture (4 Runs)
+# Server: sql-tlgw-dev-cs26.database.windows.net | Database: sqldb-tlgw-dev
+# Auth: Entra ID token (sirichoktanasup.1@osu.edu)
+# RLS: TenantFilter enabled; SESSION_CONTEXT TenantId = 66...
+# Index state: IX_TelemetryLogs_Tenant_RecordedAt_Covering ON dbo.TelemetryLogs (TenantId, RecordedAt) INCLUDE (MetricName, MetricValue)
+# Window match: 24,765 rows per run (10-row rolling-window drift vs. before capture)
+
+=== RUN 1 ===
+VERBOSE: SQL Server parse and compile time:
+VERBOSE:    CPU time = 0 ms, elapsed time = 3 ms.
+
+MetricName   : TempC
+ReadingCount : 8256
+MinVal       : 20.0000
+MaxVal       : 32.7000
+AvgVal       : 26.446717
+
+MetricName   : Humidity
+ReadingCount : 8254
+MinVal       : 21.1000
+MaxVal       : 33.8000
+AvgVal       : 27.446619
+
+MetricName   : Voltage
+ReadingCount : 8254
+MinVal       : 22.2000
+MaxVal       : 34.9000
+AvgVal       : 28.447031
+
+MetricName   : temperature
+ReadingCount : 1
+MinVal       : 0.0000
+MaxVal       : 0.0000
+AvgVal       : 0.000000
+
+VERBOSE: Table '[dbo].[TelemetryLogs]'. Scan count 1, logical reads 204, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+VERBOSE:  SQL Server Execution Times:
+VERBOSE:    CPU time = 31 ms,  elapsed time = 18 ms.
+
+=== RUN 2 ===
+... (same block; CPU time = 16 ms, elapsed time = 17 ms, logical reads = 204)
+
+=== RUN 3 ===
+... (same block; CPU time = 16 ms, elapsed time = 17 ms, logical reads = 204)
+
+=== RUN 4 ===
+... (same block; CPU time = 31 ms, elapsed time = 56 ms, logical reads = 204)
+
+--- SUMMARY FOOTER ---
+# Logical reads: 204 per run (vs. 1,451 before; -85.9%, 7.11x)
+# Elapsed ms: 18, 17, 17, 56 | Mean (1-4) = 27.0 ms | Mean (2-4) = 30.0 ms (vs. 628 ms before)
+# CPU ms: 31, 16, 16, 31 | Mean (1-4) = 23.5 ms
